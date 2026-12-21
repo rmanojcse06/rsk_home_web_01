@@ -21,21 +21,17 @@ Minimal, futuristic single-page website for RSK Enterprises targeting healthcare
 3. If using a custom domain: point your domain's DNS nameservers to Cloudflare, then set a CNAME record pointing to `YOUR_USERNAME.github.io`
 4. Cloudflare handles HTTPS + global CDN automatically
 
-## 📧 Set Up Contact Form (Formspree — Free)
+## 📧 Contact Form (Web3Forms — set up)
 
-1. Sign up at https://formspree.io (free: 50 submissions/month)
-2. Create a new form, select email: `Rajkumarsingaram91@gmail.com`
-3. Copy your form endpoint URL (looks like `https://formspree.io/f/xyzabcde`)
-4. In `index.html`, find this line:
-   ```html
-   <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-   ```
-5. Replace `YOUR_FORM_ID` with your actual form ID
+The form sends every enquiry by email through Web3Forms (free: 250 submissions/month).
+The access key is already in all four `index*.html` files. Enquiries go to the email address the key was created with.
+To change the recipient, create a new key at https://web3forms.com with the new address and replace the
+`access_key` value in each file.
 
 ## 💬 Set Up Live Chat (Tawk.to — Free Forever)
 
 1. Sign up at https://www.tawk.to (completely free, no branding)
-2. Create a property named "RSK Enterprises"
+2. Create a property named "RSK Global Services"
 3. Go to **Administration → Chat Widget → Embed Code**
 4. In `index.html`, find the `<!-- REPLACE: Paste Tawk.to script here -->` comment near the bottom
 5. Paste the script tag provided by Tawk.to above or below that comment
@@ -43,7 +39,7 @@ Minimal, futuristic single-page website for RSK Enterprises targeting healthcare
 
 ## ✏️ Update Contact Email
 
-Find and replace `Rajkumarsingaram91@gmail.com` in `index.html` — appears in 2 places (contact section + footer).
+The site shows `info@rskglobalservices.com` (forwarded to Gmail by Cloudflare Email Routing). To change it, find and replace it in all 4 `index*.html` files — 4 places each (contact section, footer, two error messages).
 
 ## 📁 File Structure
 

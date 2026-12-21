@@ -59,29 +59,25 @@ GitHub Pages updates within **1–2 minutes** automatically.
 
 ## ✏️ How to Update Your Contact Email
 
-Your email appears in **2 places** in every `index*.html` file. Open the file in any text editor (Notepad, VS Code) and search for:
-```
-Rajkumarsingaram91@gmail.com
-```
-Replace both occurrences with your new email.
+The website shows **info@rskglobalservices.com**. Cloudflare Email Routing forwards it to Rajkumar's Gmail
+(Cloudflare → Email Service → Email Routing → Routing rules).
+
+The address appears in **4 places** in every `index*.html` file (contact section, footer, two error messages).
+To change it, search for `info@rskglobalservices.com` in all 4 files and replace every occurrence.
+
+The contact form (Web3Forms) delivers to the email the access key was created with, currently Rajkumar's Gmail.
 
 ---
 
-## 📧 Set Up Formspree (Contact Form)
+## 📧 Contact Form (Web3Forms) — already set up
 
-The contact form is ready — it just needs your Formspree form ID.
+Enquiries from the website form are emailed by **Web3Forms** (free: 250 submissions a month).
 
-1. Go to **https://formspree.io** → Sign Up (free)
-2. Create a new form → enter your email: `Rajkumarsingaram91@gmail.com`
-3. Copy the form ID (looks like `xyzabcde`)
-4. In **all 4 index files**, find this line:
-   ```html
-   <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID"
-   ```
-5. Replace `YOUR_FORM_ID` with your actual ID (e.g., `xyzabcde`)
-6. Push to GitHub
-
-**Free plan:** 50 form submissions/month — plenty for a BDE lead pipeline.
+- The access key is in **all 4 index files**, on the line `name="access_key"`.
+- Enquiries go to the email address the key was created with.
+- **To change who receives enquiries:** create a new key at https://web3forms.com with the new email,
+  then replace the `access_key` value in all 4 files and push to GitHub.
+- Web3Forms emails a warning when you get close to the monthly limit.
 
 ---
 

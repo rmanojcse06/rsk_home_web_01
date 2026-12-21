@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RSK Enterprises | Healthcare AR & Revenue Cycle Management</title>
+  <title>RSK Global Services | Healthcare AR & Revenue Cycle Management</title>
   <meta name="description" content="Specialized Accounts Receivable Management, Record Review & Medical Transcription for US & Canadian healthcare providers. 98%+ accuracy. 24-hour response." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta property="og:title" content="RSK Global Services | Your Trusted Partner in Healthcare Outsourcing" />
+  <meta property="og:image" content="assets/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -18,7 +22,7 @@
       --blue: #C0001A;
       --blue-dark: #8B0012;
       --cyan: #1A7A2E;
-      --text: #1A1A2E;
+      --text: #00305F;   /* RSK logo navy */
       --muted: #64748B;
       --border: #FFD0D6;
       --shadow: 0 4px 24px rgba(192, 0, 26, 0.10);
@@ -953,6 +957,85 @@
     nav{top:60px!important}
     #home{padding-top:148px!important}
 
+
+    /* ─── RSK GLOBAL SERVICES LOGO ─────────────────────────────────── */
+    .nav-logo { display: inline-flex; align-items: center; }
+    .nav-logo img { height: 50px; width: auto; display: block; }
+    .footer-brand .nav-logo img { height: 60px; }
+    @media (max-width: 768px) { .nav-logo img { height: 42px; } }
+
+    /* ─── ORTHOPEDIC MEDICAL RECORDS PROCESSING ────────────────────── */
+    #ortho-records { padding: 96px 0; }
+    .ortho-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .ortho-intro p { color: var(--muted); font-size: 16px; margin-bottom: 16px; }
+    .ortho-tagline { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--blue); font-size: 18px; margin-bottom: 18px; }
+    .ortho-callout { margin-top: 24px; padding: 20px 22px; border-left: 4px solid var(--blue); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; }
+    .ortho-callout h4 { font-size: 16px; margin-bottom: 6px; color: var(--text); }
+    .ortho-callout p { margin: 0; font-size: 15px; }
+    .ortho-activities { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .ortho-activity { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); transition: var(--transition); }
+    .ortho-activity:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .ortho-activity .num { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; color: var(--cyan); margin-bottom: 6px; }
+    .ortho-activity h4 { font-size: 16px; margin-bottom: 6px; color: var(--text); }
+    .ortho-activity p { font-size: 14px; color: var(--muted); }
+    @media (max-width: 900px) { .ortho-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .ortho-activities { grid-template-columns: 1fr; } }
+
+    /* ─── SERVICES CAROUSEL ─────────────────────────────────────────── */
+    .svc-carousel { position: relative; }
+    .services-grid {
+      display: flex !important; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-behavior: smooth; padding: 10px 0 24px; margin-top: -10px;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .services-grid::-webkit-scrollbar { display: none; }
+    .services-grid > .service-card { flex: 0 0 calc((100% - 48px) / 3); min-width: 0; scroll-snap-align: start; }
+    @media (max-width: 900px) { .services-grid > .service-card { flex-basis: calc((100% - 24px) / 2); } }
+    @media (max-width: 600px) { .services-grid > .service-card { flex-basis: 88%; } }
+    .svc-controls { display: flex; justify-content: center; margin-top: 4px; }
+    .svc-carousel .svc-btn {
+      position: absolute; top: calc(50% - 14px); transform: translateY(-50%); z-index: 5;
+      box-shadow: var(--shadow-lg);
+    }
+    .svc-prev { left: -23px; }
+    .svc-next { right: -23px; }
+    .svc-carousel .svc-btn:disabled { opacity: .45; box-shadow: none; }
+    @media (max-width: 1240px) { .svc-prev { left: -6px; } .svc-next { right: -6px; } }
+    .svc-btn {
+      width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--blue); background: #fff;
+      color: var(--blue); font-size: 20px; cursor: pointer; display: grid; place-items: center; transition: var(--transition);
+    }
+    .svc-btn:hover:not(:disabled) { background: var(--blue); color: #fff; }
+    .svc-btn:disabled { opacity: .35; cursor: default; }
+    .svc-dots { display: flex; gap: 8px; }
+    .svc-dot { width: 10px; height: 10px; border-radius: 50%; border: none; background: var(--border); cursor: pointer; padding: 0; transition: var(--transition); }
+    .svc-dot.active { background: var(--blue); width: 28px; border-radius: 6px; }
+
+    /* ─── WHATSAPP ──────────────────────────────────────────────────── */
+    .wa-btn {
+      display: inline-flex; align-items: center; gap: 10px; margin: 4px 0 22px 56px;
+      background: #25D366; color: #fff !important; font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+      font-size: 15px; padding: 11px 22px; border-radius: 100px; transition: var(--transition);
+      box-shadow: 0 4px 14px rgba(37, 211, 102, .35);
+    }
+    .wa-btn:hover { background: #1EBE5A; transform: translateY(-2px); }
+    .wa-float {
+      position: fixed; right: 24px; bottom: 96px; z-index: 998;
+      width: 58px; height: 58px; border-radius: 50%; background: #25D366; color: #fff;
+      display: grid; place-items: center; box-shadow: 0 6px 20px rgba(0, 0, 0, .22); transition: var(--transition);
+    }
+    .wa-float:hover { transform: scale(1.08); background: #1EBE5A; }
+    .wa-float .wa-tip {
+      position: absolute; right: 70px; white-space: nowrap; background: #fff; color: var(--text);
+      font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 8px; box-shadow: var(--shadow-lg);
+      opacity: 0; pointer-events: none; transition: var(--transition);
+    }
+    .wa-float:hover .wa-tip, .wa-float:focus-visible .wa-tip { opacity: 1; }
+    @media (max-width: 600px) { .wa-float { right: 16px; bottom: 88px; width: 52px; height: 52px; } .wa-btn { margin-left: 0; } }
+    /* mobile: stop sideways scrolling */
+    html, body { overflow-x: hidden; }
+    .contact-grid > * { min-width: 0; }
+    .contact-detail a { overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -986,7 +1069,7 @@
 <!-- ─── NAVIGATION ──────────────────────────────────────────────── -->
 <nav id="navbar">
   <div class="container nav-inner">
-    <a href="#home" class="nav-logo">RSK <span>Enterprises</span></a>
+    <a href="#home" class="nav-logo" aria-label="RSK Global Services home"><img src="assets/rsk-logo.webp" alt="RSK Global Services" width="640" height="254" /></a>
     <div class="nav-links">
       <a href="#services">Services</a>
       <a href="#process">Process</a>
@@ -1115,30 +1198,17 @@
 <section id="services">
  <div class="container">
    <div class="services-header fade-in">
+     <div class="services-head-text">
      <span class="section-label">What We Do</span>
      <h2 class="section-title">Specialized Healthcare BPO Services</h2>
      <p class="section-sub">From the moment a claim is generated to the final dollar collected — we manage every step with precision.</p>
+     </div>
    </div>
+   <div class="svc-carousel">
+   <button class="svc-btn svc-prev" id="svcPrev" aria-label="Previous services">&#8592;</button>
+   <button class="svc-btn svc-next" id="svcNext" aria-label="Next services">&#8594;</button>
    <div class="services-grid">
 
-     <!-- AR Management -->
-     <div class="service-card fade-in">
-       <div class="service-icon">
-         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-           <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-         </svg>
-       </div>
-       <div class="service-title">Accounts Receivable Management</div>
-       <div class="service-desc">End-to-end AR lifecycle management that accelerates cash flow and minimizes aging receivables for US &amp; Canadian healthcare organizations.</div>
-       <ul class="service-list">
-         <li>Invoice monitoring &amp; lifecycle tracking</li>
-         <li>Customer payment follow-ups &amp; collections</li>
-         <li>AR aging report preparation (30/60/90 days)</li>
-         <li>Receivable account reconciliation</li>
-         <li>Dispute tracking &amp; coordination</li>
-         <li>Monthly receivable performance reporting</li>
-       </ul>
-     </div>
 
      <!-- Record Review -->
      <div class="service-card fade-in">
@@ -1177,8 +1247,77 @@
        </ul>
      </div>
 
+     <!-- Orthopedic Medical Records Processing -->
+     <div class="service-card fade-in">
+       <div class="service-icon">
+         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+       </div>
+       <div class="service-title">Orthopedic Medical Records Processing</div>
+       <div class="service-desc">Back-office processing support that keeps orthopedic records organized, indexed, and routed according to client-defined procedures.</div>
+       <ul class="service-list">
+         <li>Receiving &amp; organizing records via approved channels</li>
+         <li>Document classification, indexing &amp; file naming</li>
+         <li>Sorting by patient, encounter, provider or document type</li>
+         <li>Completeness checks against client checklists</li>
+         <li>Record retrieval requests &amp; status follow-ups</li>
+         <li>Digital files prepared for authorized practice staff</li>
+       </ul>
+       <a href="#ortho-records" style="display:inline-block;margin-top:16px;font-weight:600;color:var(--blue);">Learn more →</a>
+     </div>
+
+     <!-- AR Management -->
+     <div class="service-card fade-in">
+       <div class="service-icon">
+         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+           <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+         </svg>
+       </div>
+       <div class="service-title">Accounts Receivable Management</div>
+       <div class="service-desc">End-to-end AR lifecycle management that accelerates cash flow and minimizes aging receivables for US &amp; Canadian healthcare organizations.</div>
+       <ul class="service-list">
+         <li>Invoice monitoring &amp; lifecycle tracking</li>
+         <li>Customer payment follow-ups &amp; collections</li>
+         <li>AR aging report preparation (30/60/90 days)</li>
+         <li>Receivable account reconciliation</li>
+         <li>Dispute tracking &amp; coordination</li>
+         <li>Monthly receivable performance reporting</li>
+       </ul>
+     </div>
+
+   </div>
+   <div class="svc-controls"><div class="svc-dots" id="svcDots"></div></div>
    </div>
  </div>
+</section>
+
+<!-- ─── ORTHOPEDIC MEDICAL RECORDS PROCESSING ───────────────────── -->
+<section id="ortho-records">
+  <div class="container">
+    <div class="ortho-grid">
+      <div class="ortho-intro fade-in">
+        <span class="section-label">Orthopedic Focus</span>
+        <h2 class="section-title">Orthopedic Medical Records Processing</h2>
+        <div class="ortho-tagline">Organized documentation. Easier access. Consistent workflows.</div>
+        <p>Orthopedic practices manage a wide range of clinical and administrative documents. RSK Global Services provides back-office processing support to help keep records organized, indexed, and routed according to client-defined procedures.</p>
+        <p>With 15+ years of healthcare industry experience, we bring the accuracy, coordination, and timely follow-through that healthcare documentation requires.</p>
+        <div class="ortho-callout">
+          <h4>Built around your process</h4>
+          <p>We follow client-defined documentation standards, access permissions, and escalation procedures. Clinical interpretation and decisions remain with qualified healthcare professionals.</p>
+        </div>
+        <a href="#contact" class="btn btn-primary" style="margin-top:28px;">Discuss Your Records Workflow →</a>
+      </div>
+      <div class="fade-in">
+        <div class="ortho-activities">
+          <div class="ortho-activity"><div class="num">01</div><h4>Records intake</h4><p>Receiving and organizing medical records through approved channels.</p></div>
+          <div class="ortho-activity"><div class="num">02</div><h4>Classification &amp; indexing</h4><p>Document classification, indexing, and consistent file naming.</p></div>
+          <div class="ortho-activity"><div class="num">03</div><h4>Sorting as directed</h4><p>Sorting records by patient, encounter, provider, or document type as directed.</p></div>
+          <div class="ortho-activity"><div class="num">04</div><h4>Completeness checks</h4><p>Checking files for completeness against client-provided checklists.</p></div>
+          <div class="ortho-activity"><div class="num">05</div><h4>Retrieval coordination</h4><p>Coordinating record retrieval requests and status follow-ups.</p></div>
+          <div class="ortho-activity"><div class="num">06</div><h4>Review-ready files</h4><p>Preparing digital files for review by authorized practice personnel.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ─── PROCESS ─────────────────────────────────────────────────── -->
@@ -1422,7 +1561,7 @@
           </div>
           <div>
             <div style="font-size:12px;color:var(--muted);margin-bottom:2px;">Email</div>
-            <a href="mailto:Rajkumarsingaram91@gmail.com">Rajkumarsingaram91@gmail.com</a>
+            <a href="mailto:info@rskglobalservices.com">info@rskglobalservices.com</a>
           </div>
         </div>
         <div class="contact-detail">
@@ -1434,6 +1573,7 @@
             <a href="tel:+919900957819">+91-9900957819</a>
           </div>
         </div>
+        <a class="wa-btn" href="https://wa.me/919900957819?text=Hello%20RSK%20Global%20Services%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> Chat on WhatsApp</a>
         <div class="contact-detail">
           <div class="contact-detail-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1446,8 +1586,14 @@
       </div>
       <!-- Right: form -->
       <div class="contact-form-wrap fade-in">
-        <!-- REPLACE: Change action URL to your Formspree endpoint e.g. https://formspree.io/f/YOUR_FORM_ID -->
-        <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <!-- Contact form is delivered by Web3Forms (web3forms.com). The access key is public by design:
+             it only routes submissions to the email address it was created with. -->
+        <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="4c19adb9-b96f-44a8-ba0e-48bf334e4644" />
+          <input type="hidden" name="subject" value="New enquiry from RSK Global Services website" />
+          <input type="hidden" name="from_name" value="RSK Global Services Website" />
+          <!-- Spam trap: real visitors never see or tick this -->
+          <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
           <div class="form-row">
             <div class="form-group">
               <label for="name">Full Name *</label>
@@ -1470,6 +1616,7 @@
                 <option>AR Management</option>
                 <option>Record Review &amp; Documentation Audit</option>
                 <option>Medical Transcription</option>
+                <option>Orthopedic Medical Records Processing</option>
                 <option>All Services</option>
               </select>
             </div>
@@ -1508,11 +1655,12 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="#home" class="nav-logo">RSK <span>Enterprises</span></a>
+        <a href="#home" class="nav-logo" aria-label="RSK Global Services home"><img src="assets/rsk-logo-white.webp" alt="RSK Global Services" width="640" height="254" /></a>
         <p>Specialized healthcare BPO services — AR Management, Record Review, and Medical Transcription for US &amp; Canadian healthcare organizations.</p>
         <div class="footer-contact">
-          <span>📧 <a href="mailto:Rajkumarsingaram91@gmail.com">Rajkumarsingaram91@gmail.com</a></span>
+          <span>📧 <a href="mailto:info@rskglobalservices.com">info@rskglobalservices.com</a></span>
           <span>📞 <a href="tel:+919900957819">+91-9900957819</a></span>
+          <span>💬 <a href="https://wa.me/919900957819?text=Hello%20RSK%20Global%20Services%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener">WhatsApp us</a></span>
           <span>📍 Office No.5, 8th St, Ennore, Chennai 600057</span>
         </div>
       </div>
@@ -1522,6 +1670,7 @@
           <li><a href="#services">AR Management</a></li>
           <li><a href="#services">Record Review &amp; Audit</a></li>
           <li><a href="#services">Medical Transcription</a></li>
+          <li><a href="#ortho-records">Orthopedic Medical Records</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -1535,11 +1684,15 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 RSK Enterprises. All rights reserved.</span>
+      <span>© 2026 RSK Global Services. All rights reserved.</span>
       <span class="footer-tagline">Precision. Performance. Partnership.</span>
     </div>
   </div>
 </footer>
+
+
+<!-- WhatsApp floating button (sits above the space a Tawk.to chat bubble would use) -->
+<a class="wa-float" href="https://wa.me/919900957819?text=Hello%20RSK%20Global%20Services%2C%20I%27d%20like%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span class="wa-tip">Chat with us on WhatsApp</span></a>
 
 <script>
  // Nav scroll effect
@@ -1606,12 +1759,12 @@
         } else {
           btn.textContent = 'Send Message →';
           btn.disabled = false;
-          alert('Something went wrong. Please email us directly at Rajkumarsingaram91@gmail.com');
+          alert('Something went wrong. Please email us directly at info@rskglobalservices.com');
         }
       } catch {
         btn.textContent = 'Send Message →';
         btn.disabled = false;
-        alert('Network error. Please email us directly at Rajkumarsingaram91@gmail.com');
+        alert('Network error. Please email us directly at info@rskglobalservices.com');
       }
     });
   }
@@ -1623,7 +1776,7 @@
   TAWK.TO LIVE CHAT — SETUP INSTRUCTIONS
   ════════════════════════════════════════════════════════════
   1. Sign up FREE at https://www.tawk.to/
-  2. Create a property for "RSK Enterprises"
+  2. Create a property for "RSK Global Services"
   3. Go to Administration → Chat Widget → Get Widget Code
   4. REPLACE the placeholder below with your actual script tag
   ════════════════════════════════════════════════════════════
@@ -1639,5 +1792,35 @@
   s0.parentNode.insertBefore(s1,s0); })();
   </script>
 -->
+
+<script>
+ // Services carousel
+ (function () {
+   const track = document.querySelector('.services-grid');
+   if (!track) return;
+   const cards = [...track.children], prev = document.getElementById('svcPrev'), next = document.getElementById('svcNext'), dots = document.getElementById('svcDots');
+   const perView = () => Math.max(1, Math.round(track.clientWidth / cards[0].getBoundingClientRect().width));
+   const pages = () => Math.max(1, cards.length - perView() + 1);
+   const current = () => Math.round(track.scrollLeft / (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : 1));
+   const go = i => track.scrollTo({ left: cards[Math.max(0, Math.min(i, pages() - 1))].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
+   function render() {
+     const n = pages(), c = Math.min(current(), n - 1);
+     if (dots.children.length !== n) {
+       dots.innerHTML = '';
+       for (let i = 0; i < n; i++) { const b = document.createElement('button'); b.className = 'svc-dot'; b.setAttribute('aria-label', 'Go to service ' + (i + 1)); b.onclick = () => go(i); dots.appendChild(b); }
+     }
+     [...dots.children].forEach((d, i) => d.classList.toggle('active', i === c));
+     prev.disabled = c <= 0; next.disabled = c >= n - 1;
+     document.querySelector('.svc-controls').style.display = n > 1 ? 'flex' : 'none'; if (n <= 1) { prev.disabled = next.disabled = true; }
+   }
+   prev.onclick = () => go(current() - 1);
+   next.onclick = () => go(current() + 1);
+   track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(current() + 1); if (e.key === 'ArrowLeft') go(current() - 1); });
+   track.setAttribute('tabindex', '0'); track.setAttribute('aria-label', 'Services');
+   let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(render, 60); }, { passive: true });
+   window.addEventListener('resize', render);
+   render();
+ })();
+</script>
 </body>
 </html>
