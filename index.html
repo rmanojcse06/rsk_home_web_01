@@ -910,7 +910,9 @@
     .services-grid > .service-card { flex: 0 0 calc((100% - 48px) / 3); min-width: 0; scroll-snap-align: start; }
     @media (max-width: 900px) { .services-grid > .service-card { flex-basis: calc((100% - 24px) / 2); } }
     @media (max-width: 600px) { .services-grid > .service-card { flex-basis: 88%; } }
-    .svc-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 8px; }
+    .services-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .services-header .section-sub { margin-bottom: 0; }
+    .svc-controls { display: flex; align-items: center; justify-content: flex-end; gap: 14px; flex-shrink: 0; margin-left: auto; }
     .svc-btn {
       width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--blue); background: #fff;
       color: var(--blue); font-size: 20px; cursor: pointer; display: grid; place-items: center; transition: var(--transition);
@@ -1060,31 +1062,20 @@
 <section id="services">
  <div class="container">
    <div class="services-header fade-in">
+     <div class="services-head-text">
      <span class="section-label">What We Do</span>
      <h2 class="section-title">Specialized Healthcare BPO Services</h2>
      <p class="section-sub">From the moment a claim is generated to the final dollar collected — we manage every step with precision.</p>
+     </div>
+     <div class="svc-controls">
+       <button class="svc-btn" id="svcPrev" aria-label="Previous services">&#8592;</button>
+       <div class="svc-dots" id="svcDots"></div>
+       <button class="svc-btn" id="svcNext" aria-label="Next services">&#8594;</button>
+     </div>
    </div>
    <div class="svc-carousel">
    <div class="services-grid">
 
-     <!-- AR Management -->
-     <div class="service-card fade-in">
-       <div class="service-icon">
-         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-           <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-         </svg>
-       </div>
-       <div class="service-title">Accounts Receivable Management</div>
-       <div class="service-desc">End-to-end AR lifecycle management that accelerates cash flow and minimizes aging receivables for US &amp; Canadian healthcare organizations.</div>
-       <ul class="service-list">
-         <li>Invoice monitoring &amp; lifecycle tracking</li>
-         <li>Customer payment follow-ups &amp; collections</li>
-         <li>AR aging report preparation (30/60/90 days)</li>
-         <li>Receivable account reconciliation</li>
-         <li>Dispute tracking &amp; coordination</li>
-         <li>Monthly receivable performance reporting</li>
-       </ul>
-     </div>
 
      <!-- Record Review -->
      <div class="service-card fade-in">
@@ -1141,11 +1132,25 @@
        <a href="#ortho-records" style="display:inline-block;margin-top:16px;font-weight:600;color:var(--blue);">Learn more →</a>
      </div>
 
-   </div>
-   <div class="svc-controls">
-     <button class="svc-btn" id="svcPrev" aria-label="Previous services">&#8592;</button>
-     <div class="svc-dots" id="svcDots"></div>
-     <button class="svc-btn" id="svcNext" aria-label="Next services">&#8594;</button>
+     <!-- AR Management -->
+     <div class="service-card fade-in">
+       <div class="service-icon">
+         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+           <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+         </svg>
+       </div>
+       <div class="service-title">Accounts Receivable Management</div>
+       <div class="service-desc">End-to-end AR lifecycle management that accelerates cash flow and minimizes aging receivables for US &amp; Canadian healthcare organizations.</div>
+       <ul class="service-list">
+         <li>Invoice monitoring &amp; lifecycle tracking</li>
+         <li>Customer payment follow-ups &amp; collections</li>
+         <li>AR aging report preparation (30/60/90 days)</li>
+         <li>Receivable account reconciliation</li>
+         <li>Dispute tracking &amp; coordination</li>
+         <li>Monthly receivable performance reporting</li>
+       </ul>
+     </div>
+
    </div>
    </div>
  </div>
