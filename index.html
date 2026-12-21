@@ -1455,8 +1455,14 @@
       </div>
       <!-- Right: form -->
       <div class="contact-form-wrap fade-in">
-        <!-- REPLACE: Change action URL to your Formspree endpoint e.g. https://formspree.io/f/YOUR_FORM_ID -->
-        <form id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <!-- Contact form is delivered by Web3Forms (web3forms.com). The access key is public by design:
+             it only routes submissions to the email address it was created with. -->
+        <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="4c19adb9-b96f-44a8-ba0e-48bf334e4644" />
+          <input type="hidden" name="subject" value="New enquiry from RSK Global Services website" />
+          <input type="hidden" name="from_name" value="RSK Global Services Website" />
+          <!-- Spam trap: real visitors never see or tick this -->
+          <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off" />
           <div class="form-row">
             <div class="form-group">
               <label for="name">Full Name *</label>
