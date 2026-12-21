@@ -998,9 +998,15 @@
     .services-grid > .service-card { flex: 0 0 calc((100% - 48px) / 3); min-width: 0; scroll-snap-align: start; }
     @media (max-width: 900px) { .services-grid > .service-card { flex-basis: calc((100% - 24px) / 2); } }
     @media (max-width: 600px) { .services-grid > .service-card { flex-basis: 88%; } }
-    .services-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-    .services-header .section-sub { margin-bottom: 0; }
-    .svc-controls { display: flex; align-items: center; justify-content: flex-end; gap: 14px; flex-shrink: 0; margin-left: auto; }
+    .svc-controls { display: flex; justify-content: center; margin-top: 4px; }
+    .svc-carousel .svc-btn {
+      position: absolute; top: calc(50% - 14px); transform: translateY(-50%); z-index: 5;
+      box-shadow: var(--shadow-lg);
+    }
+    .svc-prev { left: -23px; }
+    .svc-next { right: -23px; }
+    .svc-carousel .svc-btn:disabled { opacity: .45; box-shadow: none; }
+    @media (max-width: 1240px) { .svc-prev { left: -6px; } .svc-next { right: -6px; } }
     .svc-btn {
       width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--blue); background: #fff;
       color: var(--blue); font-size: 20px; cursor: pointer; display: grid; place-items: center; transition: var(--transition);
@@ -1177,13 +1183,10 @@
      <h2 class="section-title">Specialized Healthcare BPO Services</h2>
      <p class="section-sub">From the moment a claim is generated to the final dollar collected — we manage every step with precision.</p>
      </div>
-     <div class="svc-controls">
-       <button class="svc-btn" id="svcPrev" aria-label="Previous services">&#8592;</button>
-       <div class="svc-dots" id="svcDots"></div>
-       <button class="svc-btn" id="svcNext" aria-label="Next services">&#8594;</button>
-     </div>
    </div>
    <div class="svc-carousel">
+   <button class="svc-btn svc-prev" id="svcPrev" aria-label="Previous services">&#8592;</button>
+   <button class="svc-btn svc-next" id="svcNext" aria-label="Next services">&#8594;</button>
    <div class="services-grid">
 
 
@@ -1262,6 +1265,7 @@
      </div>
 
    </div>
+   <div class="svc-controls"><div class="svc-dots" id="svcDots"></div></div>
    </div>
  </div>
 </section>
@@ -1775,7 +1779,7 @@
      }
      [...dots.children].forEach((d, i) => d.classList.toggle('active', i === c));
      prev.disabled = c <= 0; next.disabled = c >= n - 1;
-     document.querySelector('.svc-controls').style.display = n > 1 ? 'flex' : 'none';
+     document.querySelector('.svc-controls').style.display = n > 1 ? 'flex' : 'none'; if (n <= 1) { prev.disabled = next.disabled = true; }
    }
    prev.onclick = () => go(current() - 1);
    next.onclick = () => go(current() + 1);
