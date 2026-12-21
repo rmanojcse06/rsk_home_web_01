@@ -22,7 +22,7 @@
       --blue: #007A52;
       --blue-dark: #005438;
       --cyan: #00BF8A;
-      --text: #1A1A2E;
+      --text: #00305F;   /* RSK logo navy */
       --muted: #64748B;
       --border: #A8EDD2;
       --shadow: 0 4px 24px rgba(0, 122, 82, 0.10);
@@ -420,7 +420,7 @@
    .services-header { margin-bottom: 56px; }
    .services-grid {
      display: grid;
-     grid-template-columns: repeat(2, 1fr);
+     grid-template-columns: repeat(3, 1fr);
      gap: 24px;
    }
    .service-card {
@@ -967,6 +967,28 @@
     .ortho-activity p { font-size: 14px; color: var(--muted); }
     @media (max-width: 900px) { .ortho-grid { grid-template-columns: 1fr; } }
     @media (max-width: 560px) { .ortho-activities { grid-template-columns: 1fr; } }
+
+    /* ─── SERVICES CAROUSEL ─────────────────────────────────────────── */
+    .svc-carousel { position: relative; }
+    .services-grid {
+      display: flex !important; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory;
+      scroll-behavior: smooth; padding: 10px 0 24px; margin-top: -10px;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .services-grid::-webkit-scrollbar { display: none; }
+    .services-grid > .service-card { flex: 0 0 calc((100% - 48px) / 3); min-width: 0; scroll-snap-align: start; }
+    @media (max-width: 900px) { .services-grid > .service-card { flex-basis: calc((100% - 24px) / 2); } }
+    @media (max-width: 600px) { .services-grid > .service-card { flex-basis: 88%; } }
+    .svc-controls { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 8px; }
+    .svc-btn {
+      width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--blue); background: #fff;
+      color: var(--blue); font-size: 20px; cursor: pointer; display: grid; place-items: center; transition: var(--transition);
+    }
+    .svc-btn:hover:not(:disabled) { background: var(--blue); color: #fff; }
+    .svc-btn:disabled { opacity: .35; cursor: default; }
+    .svc-dots { display: flex; gap: 8px; }
+    .svc-dot { width: 10px; height: 10px; border-radius: 50%; border: none; background: var(--border); cursor: pointer; padding: 0; transition: var(--transition); }
+    .svc-dot.active { background: var(--blue); width: 28px; border-radius: 6px; }
     /* mobile: stop sideways scrolling */
     html, body { overflow-x: hidden; }
     .contact-grid > * { min-width: 0; }
@@ -1002,7 +1024,6 @@
     <a href="#home" class="nav-logo" aria-label="RSK Global Services home"><img src="assets/rsk-logo.webp" alt="RSK Global Services" width="640" height="254" /></a>
     <div class="nav-links">
       <a href="#services">Services</a>
-      <a href="#ortho-records">Ortho Records</a>
       <a href="#process">Process</a>
       <a href="#why-us">Why Us</a>
       <a href="#contact">Contact</a>
@@ -1015,7 +1036,6 @@
 </nav>
 <div class="mobile-menu" id="mobileMenu">
   <a href="#services" class="mobile-link">Services</a>
-  <a href="#ortho-records" class="mobile-link">Ortho Records</a>
   <a href="#process" class="mobile-link">Process</a>
   <a href="#why-us" class="mobile-link">Why Us</a>
   <a href="#contact" class="mobile-link">Contact</a>
@@ -1134,6 +1154,7 @@
      <h2 class="section-title">Specialized Healthcare BPO Services</h2>
      <p class="section-sub">From the moment a claim is generated to the final dollar collected — we manage every step with precision.</p>
    </div>
+   <div class="svc-carousel">
    <div class="services-grid">
 
      <!-- AR Management -->
@@ -1210,6 +1231,12 @@
        <a href="#ortho-records" style="display:inline-block;margin-top:16px;font-weight:600;color:var(--blue);">Learn more →</a>
      </div>
 
+   </div>
+   <div class="svc-controls">
+     <button class="svc-btn" id="svcPrev" aria-label="Previous services">&#8592;</button>
+     <div class="svc-dots" id="svcDots"></div>
+     <button class="svc-btn" id="svcNext" aria-label="Next services">&#8594;</button>
+   </div>
    </div>
  </div>
 </section>
@@ -1704,5 +1731,35 @@
   s0.parentNode.insertBefore(s1,s0); })();
   </script>
 -->
+
+<script>
+ // Services carousel
+ (function () {
+   const track = document.querySelector('.services-grid');
+   if (!track) return;
+   const cards = [...track.children], prev = document.getElementById('svcPrev'), next = document.getElementById('svcNext'), dots = document.getElementById('svcDots');
+   const perView = () => Math.max(1, Math.round(track.clientWidth / cards[0].getBoundingClientRect().width));
+   const pages = () => Math.max(1, cards.length - perView() + 1);
+   const current = () => Math.round(track.scrollLeft / (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : 1));
+   const go = i => track.scrollTo({ left: cards[Math.max(0, Math.min(i, pages() - 1))].offsetLeft - cards[0].offsetLeft, behavior: 'smooth' });
+   function render() {
+     const n = pages(), c = Math.min(current(), n - 1);
+     if (dots.children.length !== n) {
+       dots.innerHTML = '';
+       for (let i = 0; i < n; i++) { const b = document.createElement('button'); b.className = 'svc-dot'; b.setAttribute('aria-label', 'Go to service ' + (i + 1)); b.onclick = () => go(i); dots.appendChild(b); }
+     }
+     [...dots.children].forEach((d, i) => d.classList.toggle('active', i === c));
+     prev.disabled = c <= 0; next.disabled = c >= n - 1;
+     document.querySelector('.svc-controls').style.display = n > 1 ? 'flex' : 'none';
+   }
+   prev.onclick = () => go(current() - 1);
+   next.onclick = () => go(current() + 1);
+   track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(current() + 1); if (e.key === 'ArrowLeft') go(current() - 1); });
+   track.setAttribute('tabindex', '0'); track.setAttribute('aria-label', 'Services');
+   let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(render, 60); }, { passive: true });
+   window.addEventListener('resize', render);
+   render();
+ })();
+</script>
 </body>
 </html>
