@@ -59,11 +59,13 @@ GitHub Pages updates within **1–2 minutes** automatically.
 
 ## ✏️ How to Update Your Contact Email
 
-Your email appears in **2 places** in every `index*.html` file. Open the file in any text editor (Notepad, VS Code) and search for:
-```
-Rajkumarsingaram91@gmail.com
-```
-Replace both occurrences with your new email.
+The website shows **info@rskglobalservices.com**. Cloudflare Email Routing forwards it to Rajkumar's Gmail
+(Cloudflare → Email Service → Email Routing → Routing rules).
+
+The address appears in **4 places** in every `index*.html` file (contact section, footer, two error messages).
+To change it, search for `info@rskglobalservices.com` in all 4 files and replace every occurrence.
+
+The contact form (Web3Forms) delivers to the email the access key was created with, currently Rajkumar's Gmail.
 
 ---
 

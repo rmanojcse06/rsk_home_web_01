@@ -39,7 +39,7 @@ To change the recipient, create a new key at https://web3forms.com with the new 
 
 ## ✏️ Update Contact Email
 
-Find and replace `Rajkumarsingaram91@gmail.com` in `index.html` — appears in 2 places (contact section + footer).
+The site shows `info@rskglobalservices.com` (forwarded to Gmail by Cloudflare Email Routing). To change it, find and replace it in all 4 `index*.html` files — 4 places each (contact section, footer, two error messages).
 
 ## 📁 File Structure
 
